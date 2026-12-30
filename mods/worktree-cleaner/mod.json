@@ -1,0 +1,13 @@
+{
+  "place": "none",
+  "overlay": { "width": 640, "height": 460 },
+  "palette": [
+    {
+      "title": "Clean merged worktrees",
+      "command": "mod.open",
+      "args": { "name": "worktree-cleaner" },
+      "group": "Git",
+      "words": "worktree remove delete merged pr cleanup"
+    }
+  ]
+}
