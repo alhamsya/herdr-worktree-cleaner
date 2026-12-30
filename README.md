@@ -18,21 +18,33 @@ It needs `git` and the GitHub CLI (`gh`), signed in for the repos you work in. B
 
 **A Worktrees list in the sidebar.** One row per worktree of the repo you are in, its parent project and that project's submodules: the repo, the branch and the pull request's number. Click the heading to fold the list to one line.
 
-**A mark on every row** that says whether the worktree can go:
-
-| Mark | Meaning |
-|---|---|
-| Filled dot in your theme's "done" color | Safe to remove: the pull request is merged, nothing is uncommitted and no commit came after the merge |
-| Ring in the "done" color | Merged, but the worktree still holds uncommitted files or newer commits |
-| Ring in the "working" color | The pull request is open |
-| Dim ring | No pull request, or one closed without merging |
-
-Hover a row for the pull request's title, the reason behind its mark and the worktree's path.
+**An indicator on every row** that says whether the worktree can go. They are explained in [Indicators](#indicators) below.
 
 **Two ways to remove.**
 
 - One worktree: click its `×`, then **Remove?**. Move the pointer away to cancel.
 - All the merged ones: click **Clean N** in the heading, or run **Clean merged worktrees** from the command palette. A dialog lists them with the safe ones ticked; Enter removes what is ticked.
+
+## Indicators
+
+Each row starts with a small mark. It tells you where the worktree's pull request stands and whether removing the worktree would lose anything.
+
+| | Indicator | Meaning |
+|:-:|---|---|
+| <img src="docs/indicator-safe.svg" width="16" height="16" alt=""> | **Filled green dot** | Safe to remove. The pull request is merged, nothing is uncommitted, and no commit came after the merge. |
+| <img src="docs/indicator-merged-with-work.svg" width="16" height="16" alt=""> | **Green ring** | Merged, but the worktree still holds work: uncommitted files, or commits made after the merge. Look before you remove it. |
+| <img src="docs/indicator-open.svg" width="16" height="16" alt=""> | **Yellow ring** | The pull request is still open. |
+| <img src="docs/indicator-none.svg" width="16" height="16" alt=""> | **Grey ring** | The branch has no pull request, or its pull request was closed without merging. |
+
+The colors come from your Herdr theme: green is its "done" color, yellow its "working" color and grey its dim text, so they can look different in your window.
+
+Three more signs in the list:
+
+- The pull request's number turns green once it is merged.
+- **Clean N** shows in the heading when N worktrees have a merged pull request.
+- `…` replaces `↻` while the list is being read.
+
+Hover a row to read the pull request's title, the reason for its indicator ("merged, but 2 uncommitted files") and the worktree's path.
 
 ## What it never does
 
