@@ -13,6 +13,8 @@ const MOD = "worktree-cleaner";
 const REV = "worktree-cleaner.rev"; // bumped after a removal: the sidebar list reads again
 const EVERY_MS = 5 * 60000;
 const FOLDED_PX = 38;
+// Fixed, not from theme(): a mark means the same in every theme.
+const COLOR = { green: "#03AF57", red: "#FC413D", yellow: "#FFBE02", blue: "#3186FF" };
 const base = (path) => path.replace(/\/+$/, "").split("/").pop();
 const plural = (n) => `${n} worktree${n === 1 ? "" : "s"}`;
 
@@ -190,10 +192,10 @@ export default class WorktreeCleaner extends View {
         .px(6)
         .rounded(5)
         .items_center()
-        .bg(t.done + "26")
+        .bg(COLOR.green + "26")
         .text_size(10.5)
-        .text_color(t.done)
-        .hover((s) => s.bg(t.done + "40"))
+        .text_color(COLOR.green)
+        .hover((s) => s.bg(COLOR.green + "40"))
         .tooltip("Remove worktrees whose pull request is merged")
         .on_mouse_down("left", stop)
         .on_click((_e, cx) => { cx.stop_propagation(); openOverlay({ mod: MOD, kind: "dialog", width: 640, height: 460 }); })
@@ -230,19 +232,19 @@ export default class WorktreeCleaner extends View {
         .on_hover((on, cx) => { if (!on && this.confirm === r.path) { this.confirm = null; cx.notify(); } })
         .tooltip([r.pr ? `#${r.pr.number} ${r.pr.title}` : null, state, r.path].filter(Boolean).join("\n"))
         .child(h_flex().w(14).flex_none().items_center().justify_center()
-          .child(safe ? dot.bg(t.done) : dot.border(1.5).border_color(r.merged ? t.done : r.pr?.state === "OPEN" ? t.working : t.dim)))
+          .child(safe ? dot.bg(COLOR.green) : dot.border(1.5).border_color(r.merged ? COLOR.red : r.pr?.state === "OPEN" ? COLOR.yellow : COLOR.blue)))
         .child(div().flex_none().max_w(90).truncate().text_color(t.muted).child(r.repo))
         .child(div().flex_1().min_w(0).truncate().text_color(r.merged ? t.foreground : t.muted).child(r.branch))
-        .when(Boolean(r.pr), (el) => el.child(div().flex_none().text_size(11.5).text_color(r.merged ? t.done : t.dim).child(`#${r.pr.number}`)))
+        .when(Boolean(r.pr), (el) => el.child(div().flex_none().text_size(11.5).text_color(r.merged ? COLOR.green : t.dim).child(`#${r.pr.number}`)))
         .child(div()
           .id(`wt-del-${i}`)
           .flex_none()
           .px(4)
           .rounded(4)
           .text_size(this.confirm === r.path ? 11 : 13)
-          .text_color(this.confirm === r.path ? t.blocked : t.dim)
+          .text_color(this.confirm === r.path ? COLOR.red : t.dim)
           .cursor_pointer()
-          .hover((s) => s.text_color(t.blocked))
+          .hover((s) => s.text_color(COLOR.red))
           .tooltip(r.merged ? "Remove this worktree" : "Remove this worktree (its pull request is not merged)")
           .on_click((_e, cx) => {
             cx.stop_propagation();
@@ -283,19 +285,19 @@ export default class WorktreeCleaner extends View {
         .when(!r.dirty && !busy, (el) => el.cursor_pointer().hover((s) => s.bg(t.hover)).on_click((_e, cx) => { r.picked = !r.picked; cx.notify(); }))
         .when(Boolean(r.dirty), (el) => el.opacity(0.55))
         .child(h_flex().size(16).flex_none().items_center().justify_center().rounded(4).border_1()
-          .border_color(r.picked ? t.accent : t.input).bg(r.picked ? t.accent : t.background)
+          .border_color(r.picked ? COLOR.blue : t.input).bg(r.picked ? COLOR.blue : t.background)
           .text_size(11).text_color(t.accent_foreground).child(r.picked ? "✓" : ""))
         .child(v_flex().flex_1().min_w(0).gap(2)
           .child(h_flex().gap(6).items_center()
             .child(div().flex_none().text_color(t.muted).child(r.repo))
             .child(div().min_w(0).truncate().text_color(t.foreground).child(r.branch)))
           .child(div().truncate().text_size(11.5).text_color(t.dim).child(`#${r.pr.number} ${r.pr.title}`))
-          .when(Boolean(why), (el) => el.child(div().truncate().text_size(11.5).text_color(r.error || r.dirty ? t.blocked : t.working).child(why))));
+          .when(Boolean(why), (el) => el.child(div().truncate().text_size(11.5).text_color(COLOR.red).child(why))));
     };
 
     const button = (id, label, primary, onClick, off = false) =>
       h_flex().id(id).h(32).px(14).items_center().rounded(8).border_1()
-        .border_color(primary && !off ? t.ansi1 : t.input).bg(primary && !off ? t.ansi1 : t.raised)
+        .border_color(primary && !off ? COLOR.red : t.input).bg(primary && !off ? COLOR.red : t.raised)
         .text_color(primary && !off ? t.background : t.foreground)
         .when(off, (el) => el.opacity(0.4))
         .when(!off, (el) => el.cursor_pointer().hover((s) => s.opacity(0.88)).on_click(onClick))
@@ -326,7 +328,7 @@ export default class WorktreeCleaner extends View {
         .child(div().flex_1().text_size(15).font_semibold().text_color(t.foreground).child("Clean merged worktrees"))
         .child(div().text_size(11).text_color(t.dim).child("Esc")))
       .child(v_flex().id("list").flex_1().min_h(0).gap(2).overflow_y_scrollbar()
-        .when(!this.rows.length, (el) => el.child(div().p(8).text_color(this.state === "failed" ? t.blocked : t.muted).child(empty)))
+        .when(!this.rows.length, (el) => el.child(div().p(8).text_color(this.state === "failed" ? COLOR.red : t.muted).child(empty)))
         .children(this.rows.map(row)))
       .when(this.state !== "failed" && Boolean(this.note), (el) => el.child(div().flex_none().text_size(11.5).text_color(t.dim).child(
         this.removed && this.rows.length ? `Removed ${this.removed}. ${this.note}` : this.note)))

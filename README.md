@@ -29,14 +29,14 @@ It needs `git` and the GitHub CLI (`gh`), signed in for the repos you work in. B
 
 Each row starts with a small mark. It tells you where the worktree's pull request stands and whether removing the worktree would lose anything.
 
-| | Indicator | Meaning |
-|:-:|---|---|
-| <img src="docs/indicator-safe.svg" width="16" height="16" alt=""> | **Filled green dot** | Safe to remove. The pull request is merged, nothing is uncommitted, and no commit came after the merge. |
-| <img src="docs/indicator-merged-with-work.svg" width="16" height="16" alt=""> | **Green ring** | Merged, but the worktree still holds work: uncommitted files, or commits made after the merge. Look before you remove it. |
-| <img src="docs/indicator-open.svg" width="16" height="16" alt=""> | **Yellow ring** | The pull request is still open. |
-| <img src="docs/indicator-none.svg" width="16" height="16" alt=""> | **Grey ring** | The branch has no pull request, or its pull request was closed without merging. |
+| | Indicator | Color | Meaning |
+|:-:|---|---|---|
+| <img src="docs/indicator-safe.svg" width="16" height="16" alt=""> | **Green dot** | `#03AF57` | Safe to remove. The pull request is merged, nothing is uncommitted, and no commit came after the merge. |
+| <img src="docs/indicator-merged-with-work.svg" width="16" height="16" alt=""> | **Red ring** | `#FC413D` | Merged, but the worktree still holds work: uncommitted files, or commits made after the merge. Look before you remove it. |
+| <img src="docs/indicator-open.svg" width="16" height="16" alt=""> | **Yellow ring** | `#FFBE02` | The pull request is still open. |
+| <img src="docs/indicator-none.svg" width="16" height="16" alt=""> | **Blue ring** | `#3186FF` | The branch has no pull request, or its pull request was closed without merging. |
 
-The colors come from your Herdr theme: green is its "done" color, yellow its "working" color and grey its dim text, so they can look different in your window.
+The four colors are fixed, so an indicator means the same in every Herdr theme. Text, hover and backgrounds still follow your theme.
 
 Three more signs in the list:
 
